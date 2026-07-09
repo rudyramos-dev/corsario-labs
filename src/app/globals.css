@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta derivada de logo.png: azul marino, latón dorado, cian sonar */
+  --color-abyss: #060f1d;
+  --color-deep: #0a1a2f;
+  --color-navy: #0f2239;
+  --color-tide: #17304e;
+  --color-tide-light: #21426a;
+  --color-brass: #b8963e;
+  --color-brass-light: #d9bc6b;
+  --color-brass-dark: #8f7228;
+  --color-sonar: #0fc9dc;
+  --color-sonar-soft: #6fe3ef;
+  --color-foam: #f3eee2;
+  --color-mist: #9fb0c3;
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-albert);
+  --font-mono: var(--font-jetbrains);
+
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-wave-drift: wave-drift 18s linear infinite;
+  --animate-sonar-ping: sonar-ping 3.2s ease-out infinite;
+  --animate-dash-route: dash-route 6s linear infinite;
+  --animate-boat-bob: boat-bob 3.4s ease-in-out infinite;
+  --animate-boat-sail: boat-sail 2.6s ease-in-out infinite;
+  --animate-load-wave: load-wave 4s linear infinite;
+  --animate-cloud-drift: cloud-drift 9s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sonar-ping {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-route {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  background-color: var(--color-abyss);
+  color: var(--color-foam);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-brass);
+  color: var(--color-abyss);
+}
+
+/* Textura de grano sobre toda la página */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Retícula de carta náutica */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgb(159 176 195 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(159 176 195 / 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Entradas del hero (carga de página, escalonadas) */
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Revelado al hacer scroll (activado por el componente Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Texto con degradado de latón */
+.text-brass-gradient {
+  background: linear-gradient(100deg, #d9bc6b 0%, #b8963e 45%, #e8d28a 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============ Preloader: barquito navegando ============ */
+@keyframes boat-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes boat-sail {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes load-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* El preloader se desvanece cuando el body recibe la clase .loaded */
+.preloader {
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.loaded .preloader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Bloquea el scroll mientras el preloader está activo (lo activa el JS) */
+body.is-loading {
+  overflow: hidden;
+}
+
+/* Brillo que recorre la barra de progreso */
+.progress-shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(243 238 226 / 0.55) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* Resplandor que sigue al cursor (definido por variables desde JS) */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  height: 420px;
+  width: 420px;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgb(15 201 220 / 0.09) 0%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: left, top;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-glow.active {
+    opacity: 1;
+  }
+}
